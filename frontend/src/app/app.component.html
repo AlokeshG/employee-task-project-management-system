@@ -1,0 +1,1252 @@
+<div class="container">
+
+  <!-- ================= DASHBOARD ================= -->
+
+  <section class="dashboard">
+
+    <div class="dashboard-header">
+
+      <div>
+        <h2>Dashboard</h2>
+        <p>Overview of your task management system</p>
+      </div>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Employees
+          </span>
+
+          <span class="stat-number">
+            {{ employees.length }}
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Projects
+          </span>
+
+          <span class="stat-number">
+            {{ projects.length }}
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            Total Tasks
+          </span>
+
+          <span class="stat-number">
+            {{ tasks.length }}
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-content">
+
+          <span class="stat-label">
+            High Priority
+          </span>
+
+          <span class="stat-number">
+            {{ highPriorityTasks }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Task Status -->
+
+    <div class="status-summary">
+
+      <h3>Task Status</h3>
+
+      <div class="status-grid">
+
+        <div class="status-item">
+
+          <span>
+            Pending
+          </span>
+
+          <strong>
+            {{ pendingTasks }}
+          </strong>
+
+        </div>
+
+
+        <div class="status-item">
+
+          <span>
+            In Progress
+          </span>
+
+          <strong>
+            {{ inProgressTasks }}
+          </strong>
+
+        </div>
+
+
+        <div class="status-item">
+
+          <span>
+            Completed
+          </span>
+
+          <strong>
+            {{ completedTasks }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="header">
+
+    <div>
+
+      <h1>
+        Employee & Project Management
+      </h1>
+
+      <p>
+        Manage employees, projects and tasks from one dashboard
+      </p>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================= EMPLOYEE SECTION ================= -->
+
+  <section class="form-card">
+
+    <h2>
+
+      {{ editingEmployeeId !== null
+        ? 'Edit Employee'
+        : 'Add Employee' }}
+
+    </h2>
+
+
+    <form (ngSubmit)="saveEmployee()">
+
+      <div class="form-grid">
+
+
+        <div class="form-group">
+
+          <label>
+            Name
+          </label>
+
+          <input
+            type="text"
+            name="employeeName"
+            [(ngModel)]="employee.name"
+            placeholder="Enter employee name"
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Email
+          </label>
+
+          <input
+            type="email"
+            name="employeeEmail"
+            [(ngModel)]="employee.email"
+            placeholder="Enter email address"
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Department
+          </label>
+
+          <input
+            type="text"
+            name="department"
+            [(ngModel)]="employee.department"
+            placeholder="e.g. IT"
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Designation
+          </label>
+
+          <input
+            type="text"
+            name="designation"
+            [(ngModel)]="employee.designation"
+            placeholder="e.g. Java Developer"
+          />
+
+        </div>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn-primary">
+
+          {{ editingEmployeeId !== null
+            ? 'Update Employee'
+            : 'Add Employee' }}
+
+        </button>
+
+
+        <button
+          *ngIf="editingEmployeeId !== null"
+          type="button"
+          class="btn-secondary"
+          (click)="resetEmployeeForm()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+
+  <!-- ================= EMPLOYEE LIST ================= -->
+
+  <section class="list-card">
+
+    <div class="list-header">
+
+      <div>
+
+        <h2>
+          Employee List
+        </h2>
+
+        <p>
+          {{ filteredEmployees.length }} employee(s) found
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="refresh-btn"
+        (click)="loadEmployees()">
+
+        Refresh
+
+      </button>
+
+    </div>
+
+
+    <!-- Employee Search -->
+
+    <div class="search-bar">
+
+      <input
+        type="text"
+        [(ngModel)]="employeeSearch"
+        name="employeeSearch"
+        placeholder="Search by name, email, department or designation"
+      />
+
+    </div>
+
+
+    <!-- No Employees -->
+
+    <div
+      *ngIf="filteredEmployees.length === 0"
+      class="empty-state">
+
+      <h3>
+        No Employees Found
+      </h3>
+
+      <p>
+        Add your first employee using the form above.
+      </p>
+
+    </div>
+
+
+    <!-- Employee Table -->
+
+    <div
+      *ngIf="filteredEmployees.length > 0"
+      class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Actions</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="let emp of filteredEmployees">
+
+            <td>
+              {{ emp.id }}
+            </td>
+
+
+            <td class="employee-name">
+              {{ emp.name }}
+            </td>
+
+
+            <td>
+              {{ emp.email }}
+            </td>
+
+
+            <td>
+
+              <span class="badge">
+                {{ emp.department }}
+              </span>
+
+            </td>
+
+
+            <td>
+              {{ emp.designation }}
+            </td>
+
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editEmployee(emp)">
+
+                Edit
+
+              </button>
+
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteEmployee(emp.id!)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= PROJECT SECTION ================= -->
+
+  <section class="form-card project-form">
+
+    <h2>
+
+      {{ editingProjectId !== null
+        ? 'Edit Project'
+        : 'Create Project' }}
+
+    </h2>
+
+
+    <form (ngSubmit)="saveProject()">
+
+      <div class="form-grid">
+
+
+        <!-- Project Name -->
+
+        <div class="form-group">
+
+          <label>
+            Project Name
+          </label>
+
+          <input
+            type="text"
+            name="projectName"
+            [(ngModel)]="project.name"
+            placeholder="Enter project name"
+          />
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div class="form-group">
+
+          <label>
+            Status
+          </label>
+
+          <select
+            name="projectStatus"
+            [(ngModel)]="project.status">
+
+            <option value="PLANNED">
+              Planned
+            </option>
+
+            <option value="IN_PROGRESS">
+              In Progress
+            </option>
+
+            <option value="COMPLETED">
+              Completed
+            </option>
+
+            <option value="ON_HOLD">
+              On Hold
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Start Date -->
+
+        <div class="form-group">
+
+          <label>
+            Start Date
+          </label>
+
+          <input
+            type="date"
+            name="startDate"
+            [(ngModel)]="project.startDate"
+          />
+
+        </div>
+
+
+        <!-- End Date -->
+
+        <div class="form-group">
+
+          <label>
+            End Date
+          </label>
+
+          <input
+            type="date"
+            name="endDate"
+            [(ngModel)]="project.endDate"
+          />
+
+        </div>
+
+
+        <!-- Description -->
+
+        <div class="form-group full-width">
+
+          <label>
+            Description
+          </label>
+
+          <textarea
+            name="projectDescription"
+            [(ngModel)]="project.description"
+            placeholder="Enter project description"
+            rows="4">
+          </textarea>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn-primary">
+
+          {{ editingProjectId !== null
+            ? 'Update Project'
+            : 'Create Project' }}
+
+        </button>
+
+
+        <button
+          *ngIf="editingProjectId !== null"
+          type="button"
+          class="btn-secondary"
+          (click)="resetProjectForm()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+
+  <!-- ================= PROJECT LIST ================= -->
+
+  <section class="list-card">
+
+    <div class="list-header">
+
+      <div>
+
+        <h2>
+          Project List
+        </h2>
+
+        <p>
+          {{ filteredProjects.length }} project(s) found
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="refresh-btn"
+        (click)="loadProjects()">
+
+        Refresh
+
+      </button>
+
+    </div>
+
+
+    <!-- Project Search -->
+
+    <div class="search-bar">
+
+      <input
+        type="text"
+        [(ngModel)]="projectSearch"
+        name="projectSearch"
+        placeholder="Search projects..."
+      />
+
+    </div>
+
+
+    <!-- No Projects -->
+
+    <div
+      *ngIf="filteredProjects.length === 0"
+      class="empty-state">
+
+      <h3>
+        No Projects Found
+      </h3>
+
+      <p>
+        Create your first project using the form above.
+      </p>
+
+    </div>
+
+
+    <!-- Project Table -->
+
+    <div
+      *ngIf="filteredProjects.length > 0"
+      class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Project</th>
+            <th>Description</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="let p of filteredProjects">
+
+            <td>
+              {{ p.id }}
+            </td>
+
+
+            <td class="employee-name">
+              {{ p.name }}
+            </td>
+
+
+            <td class="description-cell">
+              {{ p.description }}
+            </td>
+
+
+            <td>
+              {{ p.startDate }}
+            </td>
+
+
+            <td>
+              {{ p.endDate }}
+            </td>
+
+
+            <td>
+
+              <span
+                class="status-badge"
+                [ngClass]="{
+
+                  'planned':
+                    p.status === 'PLANNED',
+
+                  'progress':
+                    p.status === 'IN_PROGRESS',
+
+                  'completed':
+                    p.status === 'COMPLETED',
+
+                  'hold':
+                    p.status === 'ON_HOLD'
+
+                }">
+
+                {{ p.status }}
+
+              </span>
+
+            </td>
+
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editProject(p)">
+
+                Edit
+
+              </button>
+
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteProject(p.id!)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= TASK SECTION ================= -->
+
+  <section class="form-card task-form">
+
+    <h2>
+
+      {{ editingTaskId !== null
+        ? 'Edit Task'
+        : 'Create Task' }}
+
+    </h2>
+
+
+    <form (ngSubmit)="saveTask()">
+
+      <div class="form-grid">
+
+
+        <!-- Task Title -->
+
+        <div class="form-group">
+
+          <label>
+            Task Title
+          </label>
+
+          <input
+            type="text"
+            name="taskTitle"
+            [(ngModel)]="task.title"
+            placeholder="Enter task title"
+          />
+
+        </div>
+
+
+        <!-- Employee -->
+
+        <div class="form-group">
+
+          <label>
+            Assign Employee
+          </label>
+
+          <select
+            name="taskEmployee"
+            [(ngModel)]="task.employeeId">
+
+            <option [ngValue]="null">
+              Select Employee
+            </option>
+
+            <option
+              *ngFor="let emp of employees"
+              [ngValue]="emp.id">
+
+              {{ emp.name }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Project -->
+
+        <div class="form-group">
+
+          <label>
+            Project
+          </label>
+
+          <select
+            name="taskProject"
+            [(ngModel)]="task.projectId">
+
+            <option [ngValue]="null">
+              Select Project
+            </option>
+
+            <option
+              *ngFor="let p of projects"
+              [ngValue]="p.id">
+
+              {{ p.name }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Priority -->
+
+        <div class="form-group">
+
+          <label>
+            Priority
+          </label>
+
+          <select
+            name="taskPriority"
+            [(ngModel)]="task.priority">
+
+            <option value="LOW">
+              Low
+            </option>
+
+            <option value="MEDIUM">
+              Medium
+            </option>
+
+            <option value="HIGH">
+              High
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div class="form-group">
+
+          <label>
+            Status
+          </label>
+
+          <select
+            name="taskStatus"
+            [(ngModel)]="task.status">
+
+            <option value="PENDING">
+              Pending
+            </option>
+
+            <option value="IN_PROGRESS">
+              In Progress
+            </option>
+
+            <option value="COMPLETED">
+              Completed
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Due Date -->
+
+        <div class="form-group">
+
+          <label>
+            Due Date
+          </label>
+
+          <input
+            type="date"
+            name="taskDueDate"
+            [(ngModel)]="task.dueDate"
+          />
+
+        </div>
+
+
+        <!-- Description -->
+
+        <div class="form-group full-width">
+
+          <label>
+            Description
+          </label>
+
+          <textarea
+            name="taskDescription"
+            [(ngModel)]="task.description"
+            placeholder="Enter task description"
+            rows="4">
+          </textarea>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+          type="submit"
+          class="btn-primary">
+
+          {{ editingTaskId !== null
+            ? 'Update Task'
+            : 'Create Task' }}
+
+        </button>
+
+
+        <button
+          *ngIf="editingTaskId !== null"
+          type="button"
+          class="btn-secondary"
+          (click)="resetTaskForm()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+
+  <!-- ================= TASK LIST ================= -->
+
+  <section class="list-card">
+
+    <div class="list-header">
+
+      <div>
+
+        <h2>
+          Task List
+        </h2>
+
+        <p>
+          {{ filteredTasks.length }} task(s) found
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="refresh-btn"
+        (click)="loadTasks()">
+
+        Refresh
+
+      </button>
+
+    </div>
+
+
+    <!-- Task Search -->
+
+    <div class="filter-section">
+
+      <div class="search-bar">
+
+        <input
+          type="text"
+          [(ngModel)]="taskSearch"
+          name="taskSearch"
+          placeholder="Search tasks..."
+        />
+
+      </div>
+
+
+      <!-- Task Filters -->
+
+      <div class="filter-controls">
+
+        <select
+          [(ngModel)]="taskStatusFilter"
+          name="taskStatusFilter">
+
+          <option value="ALL">
+            All Status
+          </option>
+
+          <option value="PENDING">
+            Pending
+          </option>
+
+          <option value="IN_PROGRESS">
+            In Progress
+          </option>
+
+          <option value="COMPLETED">
+            Completed
+          </option>
+
+        </select>
+
+
+        <select
+          [(ngModel)]="taskPriorityFilter"
+          name="taskPriorityFilter">
+
+          <option value="ALL">
+            All Priority
+          </option>
+
+          <option value="LOW">
+            Low
+          </option>
+
+          <option value="MEDIUM">
+            Medium
+          </option>
+
+          <option value="HIGH">
+            High
+          </option>
+
+        </select>
+
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="clearTaskFilters()">
+
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- No Tasks -->
+
+    <div
+      *ngIf="filteredTasks.length === 0"
+      class="empty-state">
+
+      <h3>
+        No Tasks Found
+      </h3>
+
+      <p>
+        Create your first task using the form above.
+      </p>
+
+    </div>
+
+
+    <!-- Task Table -->
+
+    <div
+      *ngIf="filteredTasks.length > 0"
+      class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Task</th>
+            <th>Employee</th>
+            <th>Project</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="let t of filteredTasks">
+
+            <td>
+              {{ t.id }}
+            </td>
+
+
+            <td class="employee-name">
+
+              {{ t.title }}
+
+              <small class="task-description">
+                {{ t.description }}
+              </small>
+
+            </td>
+
+
+            <td>
+              {{ getEmployeeName(t.employeeId!) }}
+            </td>
+
+
+            <td>
+              {{ getProjectName(t.projectId!) }}
+            </td>
+
+
+            <td>
+
+              <span
+                class="priority-badge"
+                [ngClass]="{
+
+                  'low':
+                    t.priority === 'LOW',
+
+                  'medium':
+                    t.priority === 'MEDIUM',
+
+                  'high':
+                    t.priority === 'HIGH'
+
+                }">
+
+                {{ t.priority }}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <span
+                class="status-badge"
+                [ngClass]="{
+
+                  'planned':
+                    t.status === 'PENDING',
+
+                  'progress':
+                    t.status === 'IN_PROGRESS',
+
+                  'completed':
+                    t.status === 'COMPLETED'
+
+                }">
+
+                {{ t.status }}
+
+              </span>
+
+            </td>
+
+
+            <td>
+              {{ t.dueDate }}
+            </td>
+
+
+            <td class="actions">
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editTask(t)">
+
+                Edit
+
+              </button>
+
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteTask(t.id!)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
